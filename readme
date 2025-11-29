@@ -1,0 +1,76 @@
+🏥 API de Fila de Atendimento
+Este projeto consiste em uma API REST desenvolvida com FastAPI para o gerenciamento de uma fila de atendimento presencial (Totem). O sistema permite adicionar clientes, visualizar a fila, chamar o próximo e remover clientes desistentes.
+
+Projeto desenvolvido como avaliação final da disciplina.
+
+🚀 Tecnologias Utilizadas
+Python 3.x
+
+FastAPI - Framework web moderno e rápido.
+
+Uvicorn - Servidor ASGI para rodar a aplicação.
+
+Pydantic - Validação de dados.
+
+📦 Como Instalar e Configurar
+Para rodar este projeto localmente, siga os passos abaixo utilizando um terminal (PowerShell ou CMD).
+
+1. Clonar ou baixar o projeto
+Certifique-se de estar na pasta onde o arquivo main.py está salvo.
+
+2. Criar o Ambiente Virtual (.venv)
+O ambiente virtual isola as bibliotecas do projeto para evitar conflitos.
+
+PowerShell
+
+python -m venv venv
+3. Ativar o Ambiente Virtual
+Este passo é fundamental. Ao ativar, o terminal deve mostrar (venv) no início da linha.
+
+No Windows (PowerShell):
+
+PowerShell
+
+.\venv\Scripts\activate
+(Caso dê erro de permissão, execute: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser)
+
+No Linux/Mac:
+
+Bash
+
+source venv/bin/activate
+4. Instalar as Dependências
+Com o ambiente ativado, instale as bibliotecas necessárias:
+
+PowerShell
+
+pip install fastapi uvicorn
+⚡ Como Executar a Aplicação
+Com o ambiente virtual ativado e as dependências instaladas, execute o servidor com o comando:
+
+PowerShell
+
+uvicorn main:app --reload
+main: Refere-se ao nome do arquivo main.py.
+
+app: Refere-se à variável criada dentro do arquivo (app = FastAPI()).
+
+--reload: Reinicia o servidor automaticamente se você alterar o código.
+
+Se tudo der certo, você verá a mensagem: Uvicorn running on http://127.0.0.1:8000.
+
+📖 Documentação e Testes
+O FastAPI gera uma documentação automática e interativa. Para testar os endpoints (GET, POST, PUT, DELETE), acesse no seu navegador:
+
+👉 http://127.0.0.1:8000/docs
+
+Endpoints Disponíveis:
+POST /fila: Adiciona um novo cliente (N - Normal ou P - Prioritário).
+
+GET /fila: Lista todos os clientes que ainda não foram atendidos.
+
+GET /fila/{id}: Busca um cliente específico pela posição.
+
+PUT /fila: Chama o próximo cliente (atualiza a fila).
+
+DELETE /fila/{id}: Remove um cliente da fila e reordena as posições.
